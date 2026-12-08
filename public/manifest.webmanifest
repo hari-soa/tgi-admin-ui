@@ -1,0 +1,16 @@
+{
+  "name": "TGI Admin - Collège Saint Michel Amparibe",
+  "short_name": "TGI Admin",
+  "description": "Application de gestion du Collège Saint Michel Amparibe",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#020617",
+  "theme_color": "#0f172a",
+  "lang": "fr",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
