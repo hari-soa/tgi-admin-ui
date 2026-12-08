@@ -140,4 +140,4 @@ src/
 
 ## License
 
-© 2026 TGI - Technologie Générale Industriel. All rights reserved.
+© 2026 TGI - Harisoa. All rights reserved.
