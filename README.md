@@ -43,6 +43,16 @@ npm run dev
 
 The specification is read from `<VITE_API_URL>/spec`. After a change of `.env`, restart the dev server.
 
+## Installing the app from the browser
+
+The app is a progressive web app (manifest and service worker in `public/`, icons generated from the school logo).
+It is installed from the browser, not from inside the app:
+
+- Chrome, Edge (desktop and Android): install icon in the address bar, or menu "Install app".
+- Safari on iPhone: Share button, then "Add to Home Screen".
+
+The service worker is only registered in production builds.
+
 ## Scripts
 
 | Command           | Description                        |
