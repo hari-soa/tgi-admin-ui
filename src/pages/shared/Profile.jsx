@@ -289,9 +289,11 @@ export const Profile = ({ currentUser, onUpdateUser, canEdit, onBack }) => {
                 <h3 className={USER_NAME}>
                   {currentUser.lastName} {currentUser.firstName}
                 </h3>
-                <p className={USER_MATRICULE}>
-                  Matricule : {currentUser.matricule || "N/A"}
-                </p>
+                {currentUser.matricule && (
+                  <p className={USER_MATRICULE}>
+                    Matricule : {currentUser.matricule}
+                  </p>
+                )}
                 <div className={BADGE_CONTAINER}>
                   <span className={ROLE_BADGE}>
                     {USER_ROLE_LABELS[currentUser.role] || currentUser.role}
