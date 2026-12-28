@@ -2,9 +2,12 @@ import axios from "axios";
 import { DEMO_TOKEN } from "../demo/demoConfig";
 import { runDemoOperation } from "../demo/demoOperations";
 
-const API_URL = import.meta.env.VITE_API_URL;
+const PRIMARY_API_URL = import.meta.env.VITE_API_URL;
+const FALLBACK_API_URL = import.meta.env.VITE_API_FALLBACK_URL;
 const TOKEN_STORAGE_KEY = "token";
 const REQUEST_TIMEOUT_MS = 15000;
+const PRIMARY_PROBE_TIMEOUT_MS = 5000;
+const UNAVAILABLE_SERVER_STATUSES = [502, 503, 504];
 const SPECIFICATION_PATH = "/spec";
 const HTTP_METHODS = ["get", "post", "put", "patch", "delete"];
 
@@ -31,7 +34,7 @@ export const setAuthToken = (token) => {
 };
 
 const httpClient = axios.create({
-  baseURL: API_URL,
+  baseURL: PRIMARY_API_URL,
   timeout: REQUEST_TIMEOUT_MS,
   headers: { "Content-Type": "application/json" },
 });
@@ -55,7 +58,11 @@ const buildServerErrorMessage = (responseBody, fallbackMessage) => {
 httpClient.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (!error.response) {
+    if (
+      !error.response ||
+      UNAVAILABLE_SERVER_STATUSES.includes(error.response.status)
+    ) {
+      specificationCache.request = null;
       return Promise.reject(new ConnectionError());
     }
     return Promise.reject(
@@ -66,7 +73,7 @@ httpClient.interceptors.response.use(
   },
 );
 
-const specificationCache = { request: null, operations: null };
+const specificationCache = { request: null };
 
 const indexOperations = (specification) =>
   Object.fromEntries(
@@ -78,14 +85,31 @@ const indexOperations = (specification) =>
     ),
   );
 
+const fetchSpecification = async (baseUrl, timeout) => {
+  const response = await httpClient.get(SPECIFICATION_PATH, {
+    baseURL: baseUrl,
+    timeout,
+  });
+  httpClient.defaults.baseURL = baseUrl;
+  return response.data;
+};
+
+const fetchFromAvailableServer = async () => {
+  if (!FALLBACK_API_URL) {
+    return fetchSpecification(PRIMARY_API_URL, REQUEST_TIMEOUT_MS);
+  }
+
+  try {
+    return await fetchSpecification(PRIMARY_API_URL, PRIMARY_PROBE_TIMEOUT_MS);
+  } catch {
+    return fetchSpecification(FALLBACK_API_URL, REQUEST_TIMEOUT_MS);
+  }
+};
+
 const loadOperations = () => {
   if (!specificationCache.request) {
-    specificationCache.request = httpClient
-      .get(SPECIFICATION_PATH)
-      .then((response) => {
-        specificationCache.operations = indexOperations(response.data);
-        return specificationCache.operations;
-      })
+    specificationCache.request = fetchFromAvailableServer()
+      .then(indexOperations)
       .catch((error) => {
         specificationCache.request = null;
         throw error;
