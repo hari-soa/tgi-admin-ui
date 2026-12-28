@@ -40,6 +40,7 @@ npm run dev
 | Variable       | Description                                                                          |
 | -------------- | ------------------------------------------------------------------------------------ |
 | `VITE_API_URL` | base URL of the API including the prefix, for example `http://localhost:3000/api/v1` |
+| `VITE_API_FALLBACK_URL` | optional base URL of a second server (Railway), used when the first one does not answer within 5 seconds |
 
 The specification is read from `<VITE_API_URL>/spec`. After a change of `.env`, restart the dev server.
 
