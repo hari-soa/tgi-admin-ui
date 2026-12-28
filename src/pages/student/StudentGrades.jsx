@@ -65,7 +65,7 @@ export const StudentGrades = ({
         <div className={HEADER_ACTIONS}>
           {onBack && (
             <button onClick={onBack} className={BACK_BUTTON}>
-              ← Retour au profil
+              Retour au profil
             </button>
           )}
           {annualResults.length > 0 && (
