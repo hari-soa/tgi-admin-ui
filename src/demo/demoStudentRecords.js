@@ -4,7 +4,7 @@ import {
   DEMO_SECRETARY_ID,
   DEMO_STUDENTS,
 } from "./demoPeople";
-import { DEMO_SUBJECTS } from "./demoAcademics";
+import { DEMO_SUBJECTS, EXAMS_WITH_GRADES_BY_CLASS } from "./demoAcademics";
 
 const MINIMUM_HISTORY_COUNT = 2;
 const MINIMUM_REMARK_COUNT = 2;
@@ -15,7 +15,7 @@ const SUBJECT_SPREAD_STEP = 5;
 const EXAM_SPREAD_STEP = 2;
 const DECIMAL_FACTOR = 100;
 
-const EXAM_GRADE_FIELDS = [
+export const EXAM_GRADE_FIELDS = [
   "term1SemiTrimesterGrade",
   "term1TrimesterGrade",
   "term2SemiTrimesterGrade",
@@ -114,11 +114,15 @@ const buildWeightedGrade = (studentPosition, subjectIndex, examIndex, coefficien
   return roundToTwoDecimals(gradeOutOfTwenty * coefficient);
 };
 
-const buildSubjectBreakdown = (subject, subjectIndex, studentPosition) => {
+const buildSubjectBreakdown = (subject, subjectIndex, studentPosition, gradedExamCount) => {
   const weightedGrades = EXAM_GRADE_FIELDS.map((_field, examIndex) =>
-    buildWeightedGrade(studentPosition, subjectIndex, examIndex, subject.coefficient),
+    examIndex < gradedExamCount
+      ? buildWeightedGrade(studentPosition, subjectIndex, examIndex, subject.coefficient)
+      : null,
   );
-  const gradeSum = weightedGrades.reduce((sum, grade) => sum + grade, 0);
+  const gradeSum = weightedGrades
+    .slice(0, gradedExamCount)
+    .reduce((sum, grade) => sum + grade, 0);
 
   return {
     subjectId: subject.id,
@@ -127,13 +131,18 @@ const buildSubjectBreakdown = (subject, subjectIndex, studentPosition) => {
     ...Object.fromEntries(
       EXAM_GRADE_FIELDS.map((field, examIndex) => [field, weightedGrades[examIndex]]),
     ),
-    subjectOverallAverage: roundToTwoDecimals(gradeSum / weightedGrades.length),
+    subjectOverallAverage: roundToTwoDecimals(gradeSum / gradedExamCount),
   };
 };
 
 const buildAnnualResult = (student, studentPosition) => {
   const subjects = DEMO_SUBJECTS.map((subject, subjectIndex) =>
-    buildSubjectBreakdown(subject, subjectIndex, studentPosition),
+    buildSubjectBreakdown(
+      subject,
+      subjectIndex,
+      studentPosition,
+      EXAMS_WITH_GRADES_BY_CLASS[student.classGroup],
+    ),
   );
   const totalCoefficients = subjects.reduce(
     (sum, subject) => sum + subject.coefficient,
