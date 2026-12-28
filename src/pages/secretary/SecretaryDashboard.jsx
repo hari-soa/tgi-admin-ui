@@ -77,7 +77,7 @@ export const SecretaryDashboard = ({
                   onClick={() => handleEnterGrades(session)}
                   className={ACTION_BUTTON}
                 >
-                  Saisir les notes →
+                  Saisir les notes
                 </button>
               </div>
             ))
