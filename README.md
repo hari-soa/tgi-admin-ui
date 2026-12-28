@@ -141,3 +141,7 @@ src/
 ## License
 
 © 2026 TGI - Harisoa. All rights reserved.
+
+## Design and demo documents
+
+The interface uses a white and blue theme defined in `src/styles`. The demo account generates real report cards and transcripts in the browser with jsPDF (`src/demo`), using the same layout as the backend and fictional data only.
