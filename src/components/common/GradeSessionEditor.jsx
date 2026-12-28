@@ -118,7 +118,7 @@ export const GradeSessionEditor = ({
           <p className={ACTIVE_SESSION_DATE}>{describeSession(session)}</p>
         </div>
         <button onClick={onBack} className={BACK_BUTTON}>
-          ← Retour à la liste
+          Retour à la liste
         </button>
       </div>
 

@@ -61,6 +61,8 @@ import {
   RECORD_SECTION_TITLE,
   RECORD_TEXT,
   SUB_SECTIONS_GRID,
+  STATUS_PILL_ACTIVE,
+  STATUS_PILL_INACTIVE,
   TABLE_ACTIONS_CELL,
   TABLE_AVATAR,
   TABLE_BODY,
@@ -210,11 +212,11 @@ export const AdminStudents = ({
                   onClick={startEditing}
                   className={EDIT_BUTTON}
                 >
-                  Modifier le profil ✏️
+                  Modifier le profil
                 </button>
               )}
               <button onClick={closeStudentFile} className={CLOSE_BUTTON}>
-                ← Fermer la fiche
+                Fermer la fiche
               </button>
             </div>
           </div>
@@ -390,11 +392,11 @@ export const AdminStudents = ({
                 <div>
                   <span className={META_LABEL}>Statut :</span>{" "}
                   <span
-                    className={`px-3 py-1 text-xs font-bold rounded-full ${
+                    className={
                       targetStudent.isActive !== false
-                        ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
-                        : "bg-rose-500/20 text-rose-400 border border-rose-500/30"
-                    }`}
+                        ? STATUS_PILL_ACTIVE
+                        : STATUS_PILL_INACTIVE
+                    }
                   >
                     {targetStudent.isActive !== false ? "ACTIF" : "INACTIF"}
                   </span>
@@ -546,7 +548,7 @@ export const AdminStudents = ({
                           className={DELETE_ICON_BUTTON}
                           title="Supprimer"
                         >
-                          🗑️
+                          Supprimer
                         </button>
                       </div>
                     </td>

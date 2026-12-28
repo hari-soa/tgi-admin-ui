@@ -91,12 +91,12 @@ export const Profile = ({ currentUser, onUpdateUser, canEdit, onBack }) => {
         <div className={HEADER_ACTIONS}>
           {onBack && (
             <button onClick={onBack} className={BACK_BUTTON}>
-              ← Retour à la liste
+              Retour à la liste
             </button>
           )}
           {canEdit && !isEditing && (
             <button onClick={startEditing} className={EDIT_BUTTON}>
-              Modifier le profil ✏️
+              Modifier le profil
             </button>
           )}
         </div>

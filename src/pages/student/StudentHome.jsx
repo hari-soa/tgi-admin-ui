@@ -77,7 +77,7 @@ export const StudentHome = ({
               onClick={() => setActiveTab("grades")}
               className={NEWS_BUTTON}
             >
-              Voir le résultat →
+              Voir le résultat
             </button>
           </div>
         </div>

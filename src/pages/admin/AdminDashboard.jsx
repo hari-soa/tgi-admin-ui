@@ -221,7 +221,7 @@ export const AdminDashboard = ({
               onClick={() => setSelectedClassView(null)}
               className={ADD_BUTTON}
             >
-              ← Retour aux cartes de classes
+              Retour aux cartes de classes
             </button>
           )}
         </div>

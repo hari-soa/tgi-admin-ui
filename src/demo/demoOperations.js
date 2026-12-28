@@ -1,10 +1,13 @@
 import { DEMO_READ_ONLY_MESSAGE } from "./demoConfig";
-import { buildDemoPdfBase64 } from "./demoPdf";
+import {
+  buildClassReportCards,
+  buildClassTranscripts,
+  buildStudentTranscript,
+} from "./demoDocuments";
 import {
   DEMO_ADMIN,
   DEMO_STAFF,
   DEMO_USERS,
-  getActiveDemoStudentsOfClass,
 } from "./demoPeople";
 import {
   DEMO_ANNOUNCEMENTS,
@@ -18,19 +21,6 @@ import {
   buildDemoRemarks,
   buildDemoResults,
 } from "./demoStudentRecords";
-
-const buildGeneratedPdf = (fileName, title, documentCount) => ({
-  fileName,
-  pdfBase64: buildDemoPdfBase64(title),
-  documentCount,
-});
-
-const previewClassDocuments = (classGroup, fileNamePrefix, title) =>
-  buildGeneratedPdf(
-    `${fileNamePrefix}_${classGroup.toLowerCase()}_demonstration.pdf`,
-    title,
-    getActiveDemoStudentsOfClass(classGroup).length,
-  );
 
 const DEMO_READ_OPERATIONS = {
   getAuthenticatedUser: () => ({ user: DEMO_ADMIN }),
@@ -52,16 +42,11 @@ const DEMO_READ_OPERATIONS = {
   getStudentResults: ({ pathParams }) => ({
     results: buildDemoResults(pathParams.studentId),
   }),
-  exportResultPdf: () =>
-    buildGeneratedPdf(
-      "releve_demonstration.pdf",
-      "RELEVE DE NOTES",
-      1,
-    ),
-  previewClassExamReportCards: ({ pathParams }) =>
-    previewClassDocuments(pathParams.classGroup, "bulletins", "BULLETINS DE NOTES"),
+  exportResultPdf: ({ pathParams }) => buildStudentTranscript(pathParams.id),
+  previewClassExamReportCards: ({ pathParams, query }) =>
+    buildClassReportCards(pathParams.classGroup, query),
   previewClassAnnualTranscripts: ({ pathParams }) =>
-    previewClassDocuments(pathParams.classGroup, "releves", "RELEVES DE NOTES"),
+    buildClassTranscripts(pathParams.classGroup),
 };
 
 export const runDemoOperation = (operationId, request) => {

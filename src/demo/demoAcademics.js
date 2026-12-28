@@ -25,7 +25,7 @@ export const DEMO_EXAM_SEQUENCE = [
   { term: "THIRD_TRIMESTER", examType: "TRIMESTER" },
 ];
 
-const EXAMS_WITH_GRADES_BY_CLASS = {
+export const EXAMS_WITH_GRADES_BY_CLASS = {
   SECONDE: 6,
   PREMIERE: 3,
   TERMINALE: 1,
@@ -213,9 +213,9 @@ const buildClassOverview = (classGroup) => {
   const exams = DEMO_EXAM_SEQUENCE.slice(
     0,
     EXAMS_WITH_GRADES_BY_CLASS[classGroup],
-  ).map((exam, examIndex) => ({
+  ).map((exam) => ({
     ...exam,
-    subjectCount: 4 + (examIndex % 3),
+    subjectCount: DEMO_SUBJECTS.length,
   }));
   const currentExam = exams.at(-1);
 
