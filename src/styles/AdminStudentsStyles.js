@@ -45,7 +45,7 @@ export const TABLE_CELL_STUDENT =
   "p-4 font-bold text-slate-900 flex items-center space-x-3";
 export const TABLE_AVATAR =
   "w-8 h-8 rounded-full object-cover border border-slate-300";
-export const TABLE_CELL_MATRICULE = "p-4 font-mono text-blue-700";
+export const TABLE_CELL_MATRICULE = "p-4 tabular-nums text-blue-700";
 export const TABLE_CELL_DEFAULT = "p-4";
 export const ALUMNI_TEXT = "text-slate-600";
 export const TABLE_ACTIONS_CELL = "p-4 text-right space-x-2";
