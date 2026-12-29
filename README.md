@@ -1,148 +1,142 @@
 # TGI Admin – Frontend
 
-Web interface of the school administration application of Collège Saint Michel (TGI Amparibe).
-React 18, Vite, Tailwind CSS and axios. It works with the TGI Admin backend.
+Web application of the school administration of Collège Saint Michel (TGI Amparibe). It brings together
+accounts, grades, report cards, teacher attendance, discipline and announcements.
 
-## Features by role
+This repository holds the interface. The REST API is in [tgi-admin](https://github.com/hari-soa/tgi-admin).
 
-| Role      | Screens                                                                                                                                                                                                                      |
-| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Admin     | dashboard (create users, announcements, subjects, grade sessions, attendance slots; validate and correct submitted grades), students list and files, staff list and profiles, teacher attendance, announcements, own profile |
-| Secretary | grade sessions entry (draft and submit), announcements, own profile                                                                                                                                                          |
-| Student   | home, grades and report cards (PDF export), discipline history, announcements, own profile                                                                                                                                   |
+## Stack
+
+| Area        | Technology                                  |
+| ----------- | ------------------------------------------- |
+| Interface   | React 18, JavaScript                        |
+| Build       | Vite                                        |
+| Styling     | Tailwind CSS, Plus Jakarta Sans             |
+| HTTP client | axios                                       |
+| Demo PDF    | jsPDF                                       |
+| App         | web app manifest and service worker         |
+| Hosting     | Vercel                                      |
+
+## Roles
+
+| Role      | Can do                                                                                             |
+| --------- | -------------------------------------------------------------------------------------------------- |
+| Admin     | manage accounts, subjects, announcements, attendance and student files; open and publish grades   |
+| Secretary | enter and submit grades, browse the staff                                                          |
+| Student   | read announcements, grades, report cards and discipline history                                    |
+| Teacher   | listed in the staff, assigned to subjects and followed in attendance; no dedicated interface yet   |
+
+A super administrator is also an admin. Only this account can modify itself and nobody can delete it.
+
+## Interfaces
+
+The interface is in French, with a white and blue theme. It adapts to computers, tablets and phones: the
+sidebar becomes a bottom navigation bar on small screens. It can also be installed as a progressive web app.
+
+### Sign in
+
+Email and matricule.
+
+### Admin
+
+| Screen                  | Content                                                                                               |
+| ----------------------- | ----------------------------------------------------------------------------------------------------- |
+| "Dashboard"             | key figures, creation shortcuts, subjects per class, grades waiting for validation, result exports    |
+| "Liste des étudiants"   | students sorted by class then matricule, class filter, account activation, student file, report card  |
+| "Liste du personnel"    | staff cards and profiles                                                                              |
+| "Pointage Professeurs"  | attendance slots of a day, with present, late or absent status                                        |
+| "Annonces"              | create, edit and delete announcements                                                                 |
+| "Mon profil"            | view and edit the profile                                                                             |
+
+### Secretary
+
+| Screen               | Content                                        |
+| -------------------- | ---------------------------------------------- |
+| "Dashboard"          | grade sessions waiting to be filled            |
+| "Gestion des Notes"  | grade entry, draft and submission to the admin |
+| "Liste du personnel" | staff cards and profiles                       |
+| "Mon profil"         | personal information                           |
+
+### Student
+
+| Screen                   | Content                                              |
+| ------------------------ | ---------------------------------------------------- |
+| "Accueil"                | latest result, announcements, recent history         |
+| "Notes & Bulletins"      | grades per subject, average, rank and PDF transcript |
+| "Historique & Remarques" | absences, lateness, sanctions and remarks            |
+| "Liste du personnel"     | staff cards and profiles                             |
+| "Annonces"               | announcements for everyone or for the class          |
+| "Mon profil"             | personal information                                 |
+
+## Features
+
+### Accounts and student files
+
+- Students, teachers, secretaries and administrators, with a profile picture.
+- Email and contact number are added when the profile is edited.
+- A student file gathers personal data, discipline history (absence, lateness, suspension, infirmary,
+  early leave permit) and remarks.
+- Staff matricules are only visible to administrators and to their owner.
+
+### Grades
+
+1. The admin opens a session: class, subject, exam type and term.
+2. The secretary enters the grades out of 20 and submits them.
+3. The admin corrects them if needed and writes the reason of each absence.
+4. The admin publishes them and the report cards are computed.
+
+A student without a grade is marked absent: the absence is added to the student file and the subject is not
+counted in the averages.
+
+### Report cards and exports
+
+- Each year has three terms, each with a half-term exam and a term exam.
+- A report card grade is the grade out of 20 multiplied by the subject coefficient.
+- Averages and class ranks are computed automatically.
+- The admin previews and downloads one PDF for a whole class: exam report cards, or annual transcripts once
+  the six exams have grades.
+- Archiving the annual transcripts starts a new academic year for the class; past results stay in each profile.
+
+### Teacher attendance
+
+- Weekly slots per teacher, subject and class.
+- Lateness is computed with the school time zone; an absence can carry a reason.
+- A teacher cannot have more than two classes at the same time.
+
+### Announcements
+
+Sent to everyone or to selected classes, with a normal or urgent priority.
 
 ## Demo account
 
-A read-only demo account lets anyone browse the whole admin interface without touching real data.
-
-| Login            | Password   |
+| Email            | Password   |
 | ---------------- | ---------- |
 | `demo@gmail.com` | `demopass` |
 
-- The demo account behaves like an admin for navigation only: every create, update, delete, validation, export archive or any other write action is refused with a message.
-- All the data shown (students, staff, subjects, grade sessions, announcements, attendance, report cards, PDF previews) is fictional and static. It lives in `src/demo` and is served by the API client without any request to the backend, so the real data can never be reached from this account.
+- It opens the admin interface, with the same screens, layout and PDF exports as a real account.
+- All its data is fictional: people, subjects, grades, announcements and attendance.
+- It is read-only: every change is refused with a message.
+- It never sends a request to the server, so real data cannot be reached from it.
 
-## Requirements
+## Behaviour
 
-- Node.js 20 or later
-- A running TGI Admin backend (see its README)
+- Data refreshes on its own, without reloading the page.
+- A loading message is shown while waiting, and a clickable message when the connection is lost.
+- The API paths are read from the OpenAPI specification of the server, so no route is written in the interface.
+- When the main server does not answer, a fallback server takes over.
 
-## Getting started
-
-```bash
-npm install
-cp .env.example .env
-npm run dev
-```
-
-## Environment variables
-
-| Variable       | Description                                                                          |
-| -------------- | ------------------------------------------------------------------------------------ |
-| `VITE_API_URL` | base URL of the API including the prefix, for example `http://localhost:3000/api/v1` |
-| `VITE_API_FALLBACK_URL` | optional base URL of a second server (Railway), used when the first one does not answer within 5 seconds |
-
-The specification is read from `<VITE_API_URL>/spec`. After a change of `.env`, restart the dev server.
-
-## Installing the app from the browser
-
-The app is a progressive web app (manifest and service worker in `public/`, icons generated from the school logo).
-It is installed from the browser, not from inside the app:
-
-- Chrome, Edge (desktop and Android): install icon in the address bar, or menu "Install app".
-- Safari on iPhone: Share button, then "Add to Home Screen".
-
-The service worker is only registered in production builds.
-
-## Scripts
-
-| Command           | Description                        |
-| ----------------- | ---------------------------------- |
-| `npm run dev`     | development server                 |
-| `npm run build`   | production build in `dist/`        |
-| `npm run preview` | serve the production build locally |
-
-## How the frontend talks to the API
-
-The API client (`src/services/api.js`) does not contain any route.
-
-1. It downloads the OpenAPI document once (`GET /spec`).
-2. `callOperation(operationId, { pathParams, query, body })` finds the path and method of the operation,
-   fills the path parameters and sends the request with axios (15 seconds timeout, bearer token added automatically).
-3. Services in `src/services/` only call `callOperation` with an `operationId`.
-
-```js
-const data = await callOperation("getStudentHistory", {
-  pathParams: { studentId },
-});
-```
-
-Adding a call means using an `operationId` that exists in the backend `docs/openAPI.yml`.
-
-## Live data, loading and connection errors
-
-- `useLiveResource` (`src/utils/useLiveResource.js`) loads each resource and refreshes it every 8 seconds,
-  when the window gets the focus, when the connection comes back, and after every successful action
-  (`notifyDataChanged`). No page refresh is needed.
-- While data is loading, a "Chargement..." panel replaces the page.
-- When the server cannot be reached, "Pas de connexion, veuillez réessayer" is displayed; clicking it reloads
-  the data. If the data was already loaded, a banner is shown above the page and the last data stays visible.
-- A network failure never logs the user out.
-
-## Project structure
+## Architecture
 
 ```
 src/
-  App.jsx                 state, live resources, actions
-  main.jsx                entry point
-  assets/                 logo
-  components/
-    auth/                 Login
-    common/               Toast, ResourceStatus, GradeSessionEditor
-    layout/               Sidebar, Topbar
-    modals/               user, subject, announcement, attendance, grade session, history and remark forms
-  pages/
-    AppRouter.jsx         chooses the page from the role and the active tab
-    admin/                dashboard, students, attendance
-    secretary/            grade sessions, dashboard
-    student/              home, grades, history
-    shared/               profile, staff list, announcements
-  demo/                   fictional static data and read-only operations of the demo account
-  services/               axios client and one file per API domain
-  styles/                 Tailwind class constants, one file per screen
-  utils/                  helpers, labels, useLiveResource
+  components/   login, layout, modals, shared blocks
+  pages/        screens by role: admin, secretary, student, shared
+  services/     API client and one file per domain
+  demo/         fictional data and read-only operations of the demo account
+  styles/       style constants, one file per screen
+  utils/        helpers, labels, live data
 ```
-
-## Conventions
-
-- Code, identifiers and documentation are in English; only the texts displayed in the interface are in French.
-- Only `const` is used. Styles are `UPPER_SNAKE_CASE` constants in `src/styles`.
-- Every function is used; the code favours readability over brevity.
-- The project contains no comments.
-
-## Behaviour worth knowing
-
-- Staff list: "Voir le profil" opens the same page as "Mon profil" with a "← Retour à la liste" button.
-- Students list: sorted by class level (Seconde, Première, Terminale, Ancien), then by matricule.
-- Student file: discipline history and remarks are shown as cards; the report card opens inside the students
-  tab with a "← Retour au profil" button and the sidebar stays on "Liste des étudiants".
-- Creating a user asks only for identity, matricule, gender, role and academic information; email and contact
-  are added when the profile is edited.
-- Grades are entered out of 20 and are optional: an empty grade means the student is absent. The admin can
-  correct submitted grades and write the absence motif from the "Modifier" button of the validation list.
-- Report card cells show the grade multiplied by the coefficient; an empty cell is an absence and is not counted.
-- The super administrator cannot be deleted and is only visible to himself.
-
-## Deployment (Vercel)
-
-- Framework preset: Vite, build command `npm run build`, output directory `dist`.
-- Set `VITE_API_URL` to the public API URL (with `/api/v1`).
-- The backend must allow the frontend origin (CORS is open by default).
 
 ## License
 
 © 2026 TGI - Harisoa. All rights reserved.
-
-## Design and demo documents
-
-The interface uses a white and blue theme defined in `src/styles`. The demo account generates real report cards and transcripts in the browser with jsPDF (`src/demo`), using the same layout as the backend and fictional data only.
