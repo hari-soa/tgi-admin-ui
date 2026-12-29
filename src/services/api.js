@@ -2,8 +2,25 @@ import axios from "axios";
 import { DEMO_TOKEN } from "../demo/demoConfig";
 import { runDemoOperation } from "../demo/demoOperations";
 
-const PRIMARY_API_URL = import.meta.env.VITE_API_URL;
-const FALLBACK_API_URL = import.meta.env.VITE_API_FALLBACK_URL;
+const API_PREFIX = "/api/v1";
+const DEFAULT_PROTOCOL = "https://";
+
+const normalizeApiUrl = (configuredUrl) => {
+  if (!configuredUrl) {
+    return configuredUrl;
+  }
+
+  const trimmedUrl = configuredUrl.trim();
+  const completeUrl = trimmedUrl.includes("://")
+    ? trimmedUrl
+    : `${DEFAULT_PROTOCOL}${trimmedUrl}`;
+  return `${new URL(completeUrl).origin}${API_PREFIX}`;
+};
+
+const PRIMARY_API_URL = normalizeApiUrl(import.meta.env.VITE_API_URL);
+const FALLBACK_API_URL = normalizeApiUrl(
+  import.meta.env.VITE_API_FALLBACK_URL,
+);
 const TOKEN_STORAGE_KEY = "token";
 const REQUEST_TIMEOUT_MS = 15000;
 const PRIMARY_PROBE_TIMEOUT_MS = 5000;
