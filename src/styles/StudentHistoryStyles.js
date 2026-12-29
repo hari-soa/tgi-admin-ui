@@ -16,4 +16,4 @@ export const BADGE_EMERALD =
   "text-xs font-bold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700";
 export const DETAIL_TEXT = "text-xs font-semibold";
 export const REASON_TEXT = "text-sm mt-2 font-medium";
-export const DATE_TEXT = "text-xs font-mono opacity-70 whitespace-nowrap";
+export const DATE_TEXT = "text-xs tabular-nums opacity-70 whitespace-nowrap";
