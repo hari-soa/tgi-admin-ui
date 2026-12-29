@@ -31,7 +31,7 @@ A read-only demo account lets anyone browse the whole admin interface without to
 
 ```bash
 npm install
-# create a .env file containing VITE_API_URL
+cp .env.example .env
 npm run dev
 ```
 
